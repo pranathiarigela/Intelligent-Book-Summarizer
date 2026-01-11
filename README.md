@@ -1,156 +1,298 @@
-Intelligent Book Summarizer
+📚 Intelligent Book Summarizer
+An end-to-end AI-powered book summarization system that allows users to upload books, generate customizable summaries using a transformer-based model, manage summary versions, compare summaries, and export results. The application includes a full authentication system, admin dashboard, robust error handling, and comprehensive testing.
 
-An end-to-end web application that allows users to upload books and generate high-quality summaries using NLP techniques. The system is designed with scalability, modularity, and resource efficiency in mind, combining a Flask backend, Streamlit frontend, and robust database management.
+🚀 Features Overview
+👤 User Features
 
-📌 Project Overview
 
-The Intelligent Book Summarizer enables users to:
+User registration and login
 
-Upload books in PDF, DOCX, or TXT formats
 
-Extract and preprocess large textual content
+Upload books (TXT, PDF, DOCX)
 
-Generate summaries using a safe, CPU-efficient NLP pipeline
 
-Store, manage, and version multiple summaries per book
+Automatic text extraction and validation
 
-View summaries with metadata such as model used, length, and creation time
 
-The platform also includes authentication, role-based access control, and admin analytics.
+Generate summaries with:
 
-🚀 Key Features
-User Features
 
-Secure user registration and login
+Length control (Short / Medium / Long)
 
-Upload and manage books
 
-Generate summaries for uploaded books
+Style selection (Paragraph / Bullet Points)
 
-View multiple summary versions for the same book
 
-Edit or delete summaries
+Detail level (Concise / Detailed)
 
-Generate summaries from pasted text
 
-Admin Features
 
-View all summaries in the system
 
-Manage user-generated content
+Summary versioning and history
 
-Analytics dashboard:
 
-Total summaries generated
+Compare different summary versions
 
-Average summary length
 
-Most active users
+Export summaries as TXT or PDF
 
-🧠 Summarization Pipeline
 
-Text Extraction: PDF, DOCX, TXT parsers
+Dark mode (global, persistent)
 
-Preprocessing:
 
-Cleaning and normalization
+Responsive UI (desktop, tablet, mobile)
 
-Intelligent chunking for large texts
 
-Summarization:
+🛡️ Admin Features
 
-Extractive summarization (TextRank-based)
 
-Resource-safe for CPU-only systems
+Admin login and role-based access
 
-Post-Processing:
 
-Sentence deduplication
+View system analytics
 
-Length control
 
-Improved readability and flow
+Manage users (deactivate, reset password)
 
-Keyword extraction
 
-This design avoids heavy transformer inference on local machines, ensuring stability and performance.
+View books and summaries
 
-🛠️ Tech Stack
+
+Backup database
+
+
+Monitor system usage
+
+
+
+🧠 AI Model
+
+
+Model Used: BART (bart-large-cnn)
+
+
+Pretrained model loaded locally
+
+
+Safe input limits to prevent system crashes
+
+
+Graceful fallback when summarization fails
+
+
+
+🏗️ Tech Stack
 Backend
+
 
 Python
 
+
 Flask
 
-Flask-SQLAlchemy
 
-SQLite
+SQLAlchemy
 
-NLTK
 
-Sumy (TextRank)
+Flask-Limiter (rate limiting)
+
+
+Flask-Login (session handling)
+
+
+Logging module
+
 
 Frontend
 
+
 Streamlit
 
-Other Tools
 
-Werkzeug (security utilities)
+Custom CSS for UI polish
 
-SQLAlchemy ORM
 
-Git & GitHub for version control
+JavaScript (clipboard support)
 
-📂 Project Structure
+
+Database
+
+
+SQLite (development)
+
+
+Easily extendable to PostgreSQL/MySQL
+
+
+Testing
+
+
+Pytest
+
+
+Flask test client
+
+
+
+📁 Project Structure
 IntelligentBookSummarizer/
 │
 ├── backend/
 │   ├── app.py
 │   ├── auth.py
-│   ├── config.py
 │   ├── database.py
 │   ├── db_models.py
-│   ├── file_utils.py
-│   ├── hash_utils.py
-│   ├── text_preprocessing.py
 │   ├── models/
-│   │   └── summarizer.py
-│   └── utils/
-│       └── summary_postprocess.py
+│   │   └── bart_summarizer.py
+│   ├── utils/
+│   │   ├── bullet_formatter.py
+│   │   ├── export_utils.py
+│   │   ├── validators.py
+│   │   └── summary_postprocess.py
+│   └── admin/
 │
 ├── frontend/
 │   ├── app.py
-│   └── pages/
+│   ├── pages/
+│   │   ├── 1_Login.py
+│   │   ├── 2_Register.py
+│   │   ├── 3_Upload.py
+│   │   ├── 4_Dashboard.py
+│   │   ├── 6_Generate_Summary.py
+│   │   ├── 7_Compare_Summaries.py
+│   │   └── 8_Admin_Dashboard.py
+│   └── utils/
+│
+├── tests/
+│   ├── test_auth.py
+│   ├── test_upload.py
+│   ├── test_summarize.py
+│   ├── test_export.py
+│   ├── test_security.py
+│   └── test_admin.py
+│
+├── instance/
+│   └── app.db
+│
+├── logs/
+│   └── app.log
 │
 ├── requirements.txt
 ├── README.md
-└── .gitignore
+└── TEST_CASES.md
 
-⚙️ How to Run the Project
-1. Create and activate virtual environment
+
+⚙️ Installation & Setup
+1️⃣ Clone the Repository
+git clone https://github.com/your-username/IntelligentBookSummarizer.git
+cd IntelligentBookSummarizer
+
+2️⃣ Create Virtual Environment
 python -m venv venv
 venv\Scripts\activate   # Windows
 
-2. Install dependencies
+3️⃣ Install Dependencies
 pip install -r requirements.txt
 
-3. Run the backend
+4️⃣ Run Backend
 python -m backend.app
 
-4. Run the frontend
+Backend runs on:
+http://127.0.0.1:5000
+
+5️⃣ Run Frontend
 streamlit run frontend/app.py
 
-🗄️ Database Notes
+Frontend runs on:
+http://localhost:8501
 
-Uses SQLite for simplicity
 
-Supports:
+🧪 Testing
+Run all tests:
+pytest -v
 
-Multiple summaries per book
+Test Coverage
 
-Versioning of summaries
 
-User-to-book relationships
+Authentication
 
-If schema changes are made, delete the .db file and restart the backend to reinitialize tables
+
+File upload
+
+
+Summarization flow
+
+
+Export functionality
+
+
+Rate limiting
+
+
+Admin access
+
+
+Security checks
+
+
+✅ All tests pass successfully.
+
+🔐 Security Features
+
+
+Session-based authentication
+
+
+Role-based authorization
+
+
+Rate limiting to prevent abuse
+
+
+Input validation for all forms
+
+
+Secure file handling
+
+
+User-friendly error messages
+
+
+
+🎨 UI/UX Enhancements
+
+
+Clean and consistent layout
+
+
+Global dark mode toggle
+
+
+Responsive design
+
+
+Accessible labels and navigation
+
+
+Helpful tooltips and onboarding hints
+
+
+
+📌 Future Improvements
+
+
+Cloud storage support
+
+
+Background job processing
+
+
+Model fine-tuning
+
+
+Multi-language summarization
+
+
+Deployment with Docker
+
+
