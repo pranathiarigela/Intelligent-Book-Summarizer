@@ -1,0 +1,36 @@
+# virtual environments
+venv/
+venv310/
+
+# python cache
+__pycache__/
+*.pyc
+
+# environment variables
+.env
+
+# logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# temp / helper files
+files.txt
+
+# datasets & cache
+data/
+datasets/
+data/uploads/
+data/cache/
+
+# ML models
+backend/models/bart_model/
+backend/models/bart_model/**
+
+# archives
+*.zip
+
+# database files
+*.db
