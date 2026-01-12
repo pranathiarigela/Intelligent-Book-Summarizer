@@ -64,8 +64,9 @@ st.markdown("### Actions")
 
 for u in users:
     with st.expander(f"{u['username']} ({u['email']})"):
-        col1, col2 = st.columns(2)
+        col1, col2, col3 = st.columns(3)
 
+        # Deactivate
         with col1:
             if u["active"]:
                 if st.button("🚫 Deactivate", key=f"deact_{u['user_id']}"):
@@ -73,7 +74,16 @@ for u in users:
                     st.success("User deactivated")
                     st.rerun()
 
+        # Activate (NEW)
         with col2:
+            if not u["active"]:
+                if st.button("✅ Activate", key=f"act_{u['user_id']}"):
+                    post(f"/admin/users/{u['user_id']}/activate")
+                    st.success("User activated")
+                    st.rerun()
+
+        # Reset password
+        with col3:
             if st.button("🔑 Reset Password", key=f"reset_{u['user_id']}"):
                 res = post(f"/admin/users/{u['user_id']}/reset-password")
                 temp_pass = res.json().get("temporary_password")

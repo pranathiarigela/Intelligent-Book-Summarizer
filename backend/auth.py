@@ -35,6 +35,9 @@ def login_user(email, password):
     if not user or not check_password_hash(user.password_hash, password):
         return False, "Invalid credentials"
 
+    if not user.is_active:
+        return False, "Your account is deactivated. Please contact admin."
+
     session["user_id"] = user.user_id
     session["role"] = user.role
     session.permanent = True

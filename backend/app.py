@@ -136,7 +136,7 @@ def create_app():
         return {
             "authenticated": True,
             "user_id": session["user_id"],
-            "role": session["role"]
+            "role": session["role"],
         }
 
     @app.route("/register", methods=["POST"])
@@ -802,7 +802,7 @@ def create_app():
                     "username": u.username,
                     "email": u.email,
                     "role": u.role,
-                    "active": getattr(u, "active", True)
+                    "is_active": getattr(u, "is_active", True)
                 }
                 for u in users
             ]
@@ -814,10 +814,19 @@ def create_app():
         admin_required()
 
         user = User.query.get_or_404(user_id)
-        user.active = False
+        user.is_active = False
         db.session.commit()
         return jsonify({"message": "User deactivated"})
 
+    @app.route("/admin/users/<int:user_id>/activate", methods=["POST"])
+    def activate_user(user_id):
+        admin_required()
+
+        user = User.query.get_or_404(user_id)
+        user.is_active = True
+        db.session.commit()
+
+        return jsonify({"message": "User activated"})
 
     @app.route("/admin/users/<int:user_id>/reset-password", methods=["POST"])
     def reset_password(user_id):
@@ -838,7 +847,7 @@ def create_app():
         admin_required()
 
         return send_file(
-            "instance/app.db",
+            "app.db",
             as_attachment=True,
             download_name="backup.db"
         )

@@ -2,6 +2,7 @@ import requests
 import streamlit as st
 from utils.api import get,BASE_URL,get_session,delete
 from utils.theme import init_theme, render_theme_toggle, apply_theme
+st.set_page_config(page_title="Dashboard", layout="wide")
 
 init_theme()
 render_theme_toggle()
@@ -13,8 +14,27 @@ if auth.status_code != 200:
     st.warning("Please login first.")
     st.switch_page("app.py")
     st.stop()
+# ---------------- FIRST TIME DASHBOARD GUIDE ----------------
+if "dashboard_guide_seen" not in st.session_state:
+    st.session_state.dashboard_guide_seen = False
 
-st.set_page_config(page_title="Dashboard", layout="wide")
+if not st.session_state.dashboard_guide_seen:
+    st.info("👋 Welcome to Intelligent Book Summarizer!")
+
+    st.markdown("""
+    ### 📌 What you can do here:
+    - 📤 **Upload books** (TXT / PDF / DOCX)
+    - 🧠 **Generate AI summaries**
+    - 🔍 **View & manage uploaded books**
+    - 📥 **Download summaries as TXT or PDF**
+
+    👉 **Recommended first step:** Upload a document.
+    """)
+
+    if st.button("Got it, let's start 🚀"):
+        st.session_state.dashboard_guide_seen = True
+        st.rerun()
+
 st.title("📚 Your Books Dashboard")
 
 # ---------------- SESSION STATE ----------------
@@ -55,9 +75,17 @@ if res.status_code != 200:
 books = res.json().get("books", [])
 
 if not books:
-    st.info("No books found.")
-    st.stop()
+    st.markdown("## 📭 No books yet")
 
+    st.info(
+        "You haven't uploaded any books yet.\n\n"
+        "Start by uploading a document to generate summaries."
+    )
+
+    if st.button("📤 Upload New Book", width="stretch"):
+        st.switch_page("pages/3_Upload.py")
+
+    st.stop()
 # ---------------- BOOK LIST ----------------
 for book in books:
     with st.container():
