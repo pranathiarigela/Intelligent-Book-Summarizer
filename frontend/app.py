@@ -31,9 +31,9 @@ st.markdown("""
 col1, col2 = st.columns(2)
 
 with col1:
-    if st.button("🔐 Sign In", use_container_width=True):
+    if st.button("🔐 Sign In", width="stretch"):
         st.switch_page("pages/1_Login.py")
 
 with col2:
-    if st.button("📝 Register", use_container_width=True):
+    if st.button("📝 Register", width="stretch"):
         st.switch_page("pages/2_Register.py")

@@ -106,7 +106,7 @@ detail_map = {
 # ---------------- GENERATE ----------------
 st.divider()
 
-if st.button("🚀 Generate Summary", use_container_width=True):
+if st.button("🚀 Generate Summary", width = "stretch"):
 
     if input_mode == "✍️ Paste Text" and not text_to_summarize:
         st.error("Please paste some text.")
@@ -172,7 +172,7 @@ if st.button("🚀 Generate Summary", use_container_width=True):
             data=txt_res.content,
             file_name="summary.txt",
             mime="text/plain",
-            use_container_width=True
+            width="stretch"
         )
 
     # ---------- DOWNLOAD PDF ----------
@@ -185,7 +185,7 @@ if st.button("🚀 Generate Summary", use_container_width=True):
             data=pdf_res.content,
             file_name="summary.pdf",
             mime="application/pdf",
-            use_container_width=True
+            width="stretch"
         )
 
     # ---------- COPY TO CLIPBOARD (PURE JS – NO STREAMLIT BUTTON) ----------

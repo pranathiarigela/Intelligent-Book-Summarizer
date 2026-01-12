@@ -43,7 +43,7 @@ if not usage_df.empty:
         labels={"count": "Summaries Generated", "date": "Date"},
         title="Daily Summary Generation"
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 else:
     st.info("No usage data yet.")
 
@@ -57,7 +57,7 @@ users_df = pd.DataFrame(users)
 
 st.dataframe(
     users_df[["user_id", "username", "email", "role", "active"]],
-    use_container_width=True
+    width="stretch"
 )
 
 st.markdown("### Actions")
